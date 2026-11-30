@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Evidence Room | Case File 014 — Session 3</title>
+<style>
+:root{--ink:#171719;--panel:#222125;--panel2:#29262a;--paper:#e8e0d4;--muted:#aaa39a;--wine:#7b303b;--wine2:#a65b64;--line:#494347;--gold:#b9a783;--soft:#c9c0b6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--paper);background:radial-gradient(ellipse at 50% 0%,rgba(123,48,59,.2),transparent 48%),linear-gradient(145deg,#19191b,#101012 72%);font-family:Georgia,"Times New Roman",serif}
+.topline{height:5px;background:var(--wine)}
+header{display:flex;justify-content:space-between;gap:15px;align-items:center;padding:20px clamp(18px,5vw,70px);border-bottom:1px solid var(--line);font:10px/1.5 Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase;color:var(--muted)}
+.seal{color:var(--gold)}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:13px clamp(14px,5vw,70px);border-bottom:1px solid rgba(185,167,131,.18);position:sticky;top:0;background:rgba(20,19,21,.96);backdrop-filter:blur(8px);z-index:5}
+nav button{margin:0;background:transparent;border:1px solid transparent;color:#a9a19a;padding:11px 13px;font:10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+nav button:hover,nav button.active{border-color:#76515a;color:var(--paper);background:rgba(123,48,59,.22);transform:none}
+main{width:min(1050px,90vw);margin:54px auto 70px}
+.eyebrow,.label{color:var(--gold);font:10px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+h1{font-size:clamp(42px,7vw,76px);font-weight:400;line-height:.98;letter-spacing:-.04em;margin:15px 0}
+h1 span{color:#b8a99a}
+.case-label{color:#c48a8e;font:11px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;margin:20px 0}
+.rule{width:70px;height:2px;background:var(--wine);margin:24px 0}
+.intro{max-width:700px;color:#c3bcb3;font-size:18px;line-height:1.7}
+.brief,.panel{background:linear-gradient(110deg,rgba(232,224,212,.065),rgba(232,224,212,.02));border:1px solid var(--line);border-left:3px solid var(--wine);padding:23px 25px;margin:25px 0}
+.brief h2,.panel h2{font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+.brief p,.panel p{color:#d0c8bf;line-height:1.7;margin:0}
+button,.action{background:var(--wine);border:1px solid #9a5960;color:#f4ece4;padding:13px 18px;cursor:pointer;font:10px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;display:inline-block}
+button:hover,.action:hover{background:#91414c;transform:translateY(-1px)}
+button.secondary{background:transparent;border-color:var(--line);color:var(--soft)}
+button.secondary:hover{border-color:var(--wine2);background:rgba(123,48,59,.15)}
+.view{display:none}.view.active{display:block}
+.section-head{margin:0 0 24px}.section-head h2{font-size:34px;font-weight:400;margin:8px 0}.section-head p{color:var(--muted);line-height:1.6;max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:14px}
+.exhibit{background:rgba(34,33,37,.9);border:1px solid var(--line);padding:20px;text-align:left;width:100%;min-height:190px;display:flex;flex-direction:column;gap:10px;letter-spacing:normal;text-transform:none;font-family:Georgia,serif}
+.exhibit:hover{border-color:#9b626b;background:#29252a;transform:translateY(-2px)}
+.exhibit .id{font:10px Arial,sans-serif;color:var(--gold);letter-spacing:.18em}
+.exhibit strong{font-size:20px;font-weight:400;color:var(--paper)}
+.exhibit small{font:10px Arial,sans-serif;letter-spacing:.1em;color:#c58a8e;text-transform:uppercase}
+.exhibit p{font-size:14px;line-height:1.55;color:#bdb5ac;margin:0}
+.timeline{border-left:1px solid #78505a;margin:25px 0 25px 9px;padding-left:25px}
+.event{position:relative;padding:0 0 25px}.event:before{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--wine2);left:-30px;top:4px;border:2px solid #211d20}
+.event time{font:10px Arial,sans-serif;letter-spacing:.16em;color:var(--gold)}
+.event h3{font-size:19px;font-weight:400;margin:6px 0}.event p{font-size:14px;color:#bdb5ac;line-height:1.6;margin:0;max-width:700px}
+.note{color:#b9a783;font-size:13px;line-height:1.6;border-top:1px solid var(--line);padding-top:14px;margin-top:10px}
+.question{padding:18px 0;border-bottom:1px solid var(--line)}.question label{display:block;color:var(--paper);font-size:16px;margin-bottom:10px}
+select,textarea,input{width:100%;background:#171619;color:var(--paper);border:1px solid #5b5156;padding:12px;font:14px Georgia,serif;border-radius:0}
+textarea{min-height:90px;resize:vertical;line-height:1.5}
+select:focus,textarea:focus,input:focus{outline:1px solid var(--wine2)}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.feedback{display:none;margin-top:20px;padding:18px;border:1px solid #6e555b;background:rgba(123,48,59,.13);line-height:1.65;color:#d8cec4}
+.feedback.show{display:block}
+.exhibit-detail{display:none;margin-top:18px;padding:23px;border:1px solid #76515a;background:#211e21}
+.exhibit-detail.show{display:block}.exhibit-detail h3{font-weight:400;font-size:25px;margin:8px 0}.exhibit-detail p{color:#d0c8bf;line-height:1.7}
+.detail-meta{font:10px Arial,sans-serif;color:var(--gold);letter-spacing:.15em;text-transform:uppercase}
+.tag{display:inline-block;border:1px solid #65535a;color:#d1b6b5;padding:5px 8px;font:9px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;margin:3px 4px 3px 0}
+footer{display:flex;justify-content:space-between;gap:15px;margin-top:70px;padding-top:18px;border-top:1px solid var(--line);color:#77716c;font:9px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+@media(max-width:620px){header{align-items:flex-start;flex-direction:column}nav{gap:3px}nav button{padding:10px 8px;font-size:9px}main{margin-top:38px}.brief,.panel{padding:18px}.intro{font-size:16px}footer{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header><div class="seal">Independent Case Review</div><div>Confidential · Fictional Training File</div></header>
+<nav aria-label="Case sections">
+<button class="active" data-view="overview">Case Overview</button>
+<button data-view="evidence">Evidence Locker</button>
+<button data-view="timeline">Timeline</button>
+<button data-view="analysis">Analysis</button>
+<button data-view="conclusion">Conclusion</button>
+</nav>
+<main>
+<section class="view active" id="overview">
+<div class="eyebrow">A study in evidence &amp; inference</div>
+<h1>THE EVIDENCE<br><span>ROOM</span></h1>
+<div class="case-label">Case File 014 / The Midnight Incident</div><div class="rule"></div>
+<p class="intro">Every investigation begins with a story. The work is learning what the evidence actually supports — and what remains unknown.</p>
+<div class="brief"><h2>Initial Case Brief</h2><p>At approximately 11:48 PM, a downtown boutique reported a break-in. Merchandise and cash were reported missing. A former employee, Daniel Cross, has become a person of interest after a witness described seeing someone resembling him near the storefront earlier that night. The available information is incomplete. No conclusion has been reached.</p></div>
+<div class="panel"><h2>Investigator's Note</h2><p>This training file is fictional. Your task is not to decide who seems suspicious. Examine each exhibit, separate documented information from interpretation, and identify what additional information would be needed before drawing a reliable conclusion.</p></div>
+<div class="panel" role="note" aria-label="Educational disclaimer"><h2>Educational Disclaimer</h2><p>This activity is a fictional learning exercise designed to practice critical thinking and evidence evaluation. The people, business, records, and events in this case are invented. This website is not a real investigation, does not make findings about any real person, and is not legal advice.</p></div>
+<button onclick="showView('evidence')">Enter Evidence Locker ↗</button>
+</section>
+
+<section class="view" id="evidence">
+<div class="section-head"><div class="eyebrow">Case materials / 05 exhibits</div><h2>Evidence Locker</h2><p>Select an exhibit to review its contents. Each item has limits: consider what it establishes, what it does not establish, and what questions remain.</p></div>
+<div class="grid">
+<button class="exhibit" onclick="openExhibit('A')"><span class="id">EXHIBIT A</span><strong>Surveillance Footage</strong><small>11:39 PM · Video summary</small><p>A camera captures an unidentified figure outside the boutique. The face is not visible.</p></button>
+<button class="exhibit" onclick="openExhibit('B')"><span class="id">EXHIBIT B</span><strong>Witness Statement</strong><small>Approx. 11:30 PM · Interview summary</small><p>A witness describes seeing someone who resembled Daniel near the alley, briefly and from across the street.</p></button>
+<button class="exhibit" onclick="openExhibit('C')"><span class="id">EXHIBIT C</span><strong>Alarm System Records</strong><small>11:42 PM · System log summary</small><p>The alarm system records a disarm event associated with a former employee access code.</p></button>
+<button class="exhibit" onclick="openExhibit('D')"><span class="id">EXHIBIT D</span><strong>Text Messages</strong><small>9:14 PM · Message excerpt</small><p>Daniel messages a former coworker about collecting belongings left at the boutique.</p></button>
+<button class="exhibit" onclick="openExhibit('E')"><span class="id">EXHIBIT E</span><strong>Maintenance Report</strong><small>Two days before incident · Work order</small><p>A work order documents a faulty rear-door latch at the boutique.</p></button>
+</div>
+<div class="exhibit-detail" id="detail" aria-live="polite"><div class="detail-meta" id="detailMeta"></div><h3 id="detailTitle"></h3><div id="detailTags"></div><p id="detailBody"></p><p class="note" id="detailLimit"></p><button class="secondary" onclick="closeExhibit()">Close Exhibit</button></div>
+</section>
+
+<section class="view" id="timeline">
+<div class="section-head"><div class="eyebrow">Sequence of recorded information</div><h2>Incident Timeline</h2><p>Review the sequence below. Times are approximate where noted and do not automatically prove when the burglary occurred or who was present.</p></div>
+<div class="timeline">
+<div class="event"><time>9:14 PM · EXHIBIT D</time><h3>Message sent</h3><p>Daniel sends a message to a former coworker about collecting personal belongings left at the boutique. The message does not establish that he went to the store.</p></div>
+<div class="event"><time>APPROX. 11:30 PM · EXHIBIT B</time><h3>Witness observation</h3><p>A witness across the street briefly sees a person they believe resembles Daniel near the alley. The identification is not confirmed.</p></div>
+<div class="event"><time>11:39 PM · EXHIBIT A</time><h3>Camera records a figure</h3><p>Exterior surveillance captures a figure near the storefront. The face is not identifiable in the available summary.</p></div>
+<div class="event"><time>11:42 PM · EXHIBIT C</time><h3>Alarm disarm event</h3><p>The alarm log records use of a former employee access code. The log does not identify the person who entered the code.</p></div>
+<div class="event"><time>APPROX. 11:48 PM · INITIAL CASE BRIEF</time><h3>Break-in reported</h3><p>The boutique reports a break-in and missing merchandise and cash. This is the reported incident time, not a confirmed time of entry.</p></div>
+<div class="event"><time>11:58 PM · CASE SUMMARY</time><h3>Police contacted</h3><p>Police are contacted after the reported discovery. Further records would be needed to verify the exact sequence.</p></div>
+</div>
+<div class="panel"><h2>Timeline caution</h2><p>Chronology can help identify questions, but events occurring close together do not by themselves prove a causal connection. The available file does not establish who entered the building.</p></div>
+</section>
+
+<section class="view" id="analysis">
+<div class="section-head"><div class="eyebrow">Critical review / working notes</div><h2>Analyze the Evidence</h2><p>Use the exhibits to distinguish documented information from conclusions. Your answers are saved only in this open browser session.</p></div>
+<div class="question"><label for="fact">1. Which statement is directly supported by the available records?</label><select id="fact"><option value="">Choose an answer</option><option value="supported">The alarm log records a disarm event associated with a former employee code.</option><option value="unsupported">Daniel personally entered the code.</option><option value="unsupported">The surveillance image identifies Daniel.</option></select></div>
+<div class="question"><label for="assumption">2. Which is an assumption rather than an established fact?</label><select id="assumption"><option value="">Choose an answer</option><option value="unsupported">A witness reported seeing someone resembling Daniel.</option><option value="assumption">The person in the surveillance footage is Daniel.</option><option value="unsupported">A maintenance report noted a faulty rear-door latch.</option></select></div>
+<div class="question"><label for="missing">3. What additional information would be most useful?</label><textarea id="missing" placeholder="For example: original camera footage, access-code assignment records, witness follow-up..."></textarea></div>
+<div class="question"><label for="contradiction">4. Identify one limitation, gap, or possible alternative explanation in the evidence.</label><textarea id="contradiction" placeholder="Explain what the current evidence cannot establish."></textarea></div>
+<div class="form-actions"><button onclick="reviewAnalysis()">Review My Analysis</button><button class="secondary" onclick="clearAnalysis()">Clear Responses</button></div>
+<div class="feedback" id="analysisFeedback" aria-live="polite"></div>
+</section>
+
+<section class="view" id="conclusion">
+<div class="section-head"><div class="eyebrow">Case assessment / provisional</div><h2>Your Conclusion</h2><p>There is no requirement to identify a culprit. A careful conclusion may be that the available evidence is insufficient.</p></div>
+<div class="question"><label for="position">Based on the current file, what is your assessment?</label><select id="position"><option value="">Choose an assessment</option><option>Evidence is insufficient to determine who committed the burglary.</option><option>The current evidence establishes Daniel Cross committed the burglary.</option><option>The current evidence rules Daniel Cross out.</option></select></div>
+<div class="question"><label for="reasoning">Explain your reasoning. Refer to at least two exhibits.</label><textarea id="reasoning" placeholder="What does the evidence support? What remains uncertain?"></textarea></div>
+<div class="question"><label for="nextstep">What should investigators do next?</label><textarea id="nextstep" placeholder="Identify records, interviews, or verification steps that could clarify the case."></textarea></div>
+<div class="form-actions"><button onclick="submitConclusion()">Submit Case Assessment</button><button class="secondary" onclick="resetCase()">Reset Case</button></div>
+<div class="feedback" id="conclusionFeedback" aria-live="polite"></div>
+</section>
+<footer><span>Case 014 · The Evidence Room</span><span>All names &amp; events are fictional · Training prototype</span></footer>
+</main>
+<script>
+const exhibits={
+A:{meta:"EXHIBIT A · 11:39 PM · SURVEILLANCE SUMMARY",title:"Surveillance Footage",tags:["Exterior camera","Identity not confirmed"],body:"The available summary describes an exterior camera recording at 11:39 PM. A single figure is visible near the storefront. The face is not distinguishable in the provided footage summary. The file does not include a clear facial image, a verified identity, or evidence showing the figure entering the building.",limit:"Evidentiary limit: Presence of an unidentified figure near the storefront does not establish that the figure is Daniel Cross or that the person entered the boutique."},
+B:{meta:"EXHIBIT B · APPROX. 11:30 PM · WITNESS INTERVIEW SUMMARY",title:"Witness Statement",tags:["Single observation","Viewing distance: across street"],body:"The witness states that they briefly saw a person near the alley who appeared similar to former employee Daniel Cross. The observation occurred from across the street. The witness did not report speaking with the person, seeing the person's face clearly, or observing anyone enter the boutique.",limit:"Evidentiary limit: The statement records the witness's impression. It is not a confirmed identification, and the viewing conditions and opportunity to observe should be examined."},
+C:{meta:"EXHIBIT C · 11:42 PM · ALARM SYSTEM LOG SUMMARY",title:"Alarm System Records",tags:["Electronic record","Former employee code"],body:"The alarm-system summary records a disarm event at 11:42 PM using an access code previously assigned to a former employee. The summary does not show who physically entered the code, whether the code had been shared or compromised, or whether the system clock was independently verified.",limit:"Evidentiary limit: A code association is not the same as identifying the person who used it. Investigators would need the original log, access history, code assignment records, and system details."},
+D:{meta:"EXHIBIT D · 9:14 PM · MESSAGE EXCERPT",title:"Text Messages",tags:["Earlier that evening","Context incomplete"],body:"At 9:14 PM, Daniel sends a message to a former coworker: “I still need to pick up the rest of my things from the shop. Let me know when someone can leave them out.” The available excerpt does not include the full conversation or a reply confirming a visit that night.",limit:"Evidentiary limit: The message provides context for a possible reason to visit the boutique, but it does not prove that Daniel went there or participated in a burglary."},
+E:{meta:"EXHIBIT E · TWO DAYS BEFORE INCIDENT · MAINTENANCE WORK ORDER",title:"Maintenance Report",tags:["Rear entrance","Pre-existing condition"],body:"A maintenance work order from two days before the reported incident notes that the rear-door latch was sticking and did not always secure properly. The file does not include a follow-up inspection confirming whether the issue was repaired before the incident.",limit:"Evidentiary limit: The report raises a possible access or security issue. It does not establish that anyone used the rear door during this incident."}
+};
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));document.getElementById('detail').classList.remove('show');window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function openExhibit(id){const e=exhibits[id];document.getElementById('detailMeta').textContent=e.meta;document.getElementById('detailTitle').textContent=e.title;document.getElementById('detailBody').textContent=e.body;document.getElementById('detailLimit').textContent=e.limit;document.getElementById('detailTags').innerHTML=e.tags.map(t=>'<span class="tag">'+t+'</span>').join('');document.getElementById('detail').classList.add('show');document.getElementById('detail').scrollIntoView({behavior:'smooth',block:'nearest'});}
+function closeExhibit(){document.getElementById('detail').classList.remove('show');}
+function reviewAnalysis(){const f=document.getElementById('fact').value,a=document.getElementById('assumption').value,missing=document.getElementById('missing').value.trim(),gap=document.getElementById('contradiction').value.trim();const box=document.getElementById('analysisFeedback');let msg='';if(!f||!a||!missing||!gap){msg='You have not completed every response yet. You can still review what you have entered, but consider answering all four questions for a fuller analysis.';}else{msg='Your responses are recorded in this browser session. ';}msg+='<br><br><strong>Review notes:</strong><br>• The alarm log records use of a code; it does not identify the person who entered it.<br>• The witness described a resemblance, not a confirmed identification.<br>• The camera summary does not identify the figure.<br>• The maintenance report creates another line of inquiry, but does not prove how entry occurred.<br><br>A strong analysis explains both what an exhibit supports and what it cannot establish.';box.innerHTML=msg;box.classList.add('show');}
+function clearAnalysis(){['fact','assumption','missing','contradiction'].forEach(id=>document.getElementById(id).value='');document.getElementById('analysisFeedback').classList.remove('show');}
+function submitConclusion(){const p=document.getElementById('position').value,r=document.getElementById('reasoning').value.trim(),n=document.getElementById('nextstep').value.trim(),box=document.getElementById('conclusionFeedback');if(!p||!r||!n){box.textContent='Please complete the assessment, explain your reasoning, and identify a next investigative step before submitting.';box.classList.add('show');return;}let careful=p.includes('insufficient');box.innerHTML='<strong>Assessment submitted.</strong><br><br>'+(careful?'Your conclusion appropriately recognizes that the current file does not identify who committed the burglary.':'Your assessment is recorded. Revisit whether the exhibits establish identity and participation, or whether important links remain unverified.')+'<br><br>In either case, compare your reasoning against the limits of Exhibits A–E. A defensible assessment should distinguish suspicion from proof and identify what further verification is needed.';box.classList.add('show');}
+function resetCase(){if(!confirm('Reset your answers and return to the case overview?'))return;clearAnalysis();['position','reasoning','nextstep'].forEach(id=>document.getElementById(id).value='');document.getElementById('conclusionFeedback').classList.remove('show');showView('overview');}
+</script>
+</body>
+</html>
